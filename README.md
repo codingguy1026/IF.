@@ -7,10 +7,9 @@ A collaborative archive for imagined histories. Create worlds, document lore, an
 ```bash
 npm install
 cp .env.example .env.local
-npm run dev
 ```
 
-Open http://localhost:3000.
+Replace the publishable-key placeholder in `.env.local` with the key from the IF. Supabase dashboard, then run `npm run dev` and open http://localhost:3000.
 
 ## IF. Account setup (separate from Drawing ID)
 
@@ -37,6 +36,8 @@ Restart the Next.js development server after changing environment variables. **N
 - `/profile`: signed-in account info, edit display name and sign out
 - `/create`: client-side sign-in gate
 - Account status links in navigation and the world view
+
+For a hosted deployment, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the hosting project's build environment and redeploy. Next.js embeds these values in the browser bundle at build time.
 
 ## Private worlds and worldlines
 
