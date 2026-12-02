@@ -14,9 +14,9 @@ Open http://localhost:3000.
 
 ## IF. Account setup (separate from Drawing ID)
 
-**Use a new Supabase project dedicated to IF.** Supabase Auth users are scoped to a project. Do not reuse the Drawing ID project's URL or credentials, or the accounts may overlap.
+Use the existing Supabase project dedicated to IF. for shared development. Supabase Auth accounts are scoped to each project, and IF. and Drawing ID have separate accounts.
 
-1. Create a new IF. project in Supabase.
+1. Open the dedicated IF. project in Supabase. For a fresh deployment, create a separate project.
 2. Copy **Project URL** and **publishable key** from Project Settings / API into `.env.local` using `.env.example` as a template.
 3. In Supabase **Authentication → URL Configuration**, set **Site URL** to your IF. site origin, such as `http://localhost:3000`.
 4. Add allowed redirect URLs for:
@@ -40,7 +40,7 @@ Restart the Next.js development server after changing environment variables. **N
 
 ## Private worlds and worldlines
 
-Apply the migration in `supabase/migrations/` to the dedicated IF. Supabase project before using the world editor. It creates owner-only tables for worlds, timeline points, and forks. Access is enforced by Row Level Security.
+Check migration history for `20261117042102_private_worldlines` before connecting a deployment. Apply it once if it is pending and the target has no worldline tables. It creates `if_worlds`, `if_world_years`, and `if_world_forks`. Row Level Security limits all three tables to the world owner. The contribution setting is a saved preference and all created worlds are private.
 
 After signing in, use **Create a world** to start a private world. Open it again from **Account → My worlds**. Add timeline points with **+** and select a point to use **Fork from here**. The world, timeline points, and forks follow your account across devices. Contribution preferences are saved for future sharing.
 
